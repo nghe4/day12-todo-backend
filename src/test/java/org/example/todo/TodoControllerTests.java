@@ -196,4 +196,19 @@ public class TodoControllerTests {
         mockMvc.perform(request)
                 .andExpect(status().isOk());
     }
+
+    @Test
+    void should_response_422_when_put_one_todo_with_incomplete_payload() throws Exception {
+        Todo todo = new Todo(null, "Buy milk", false);
+        todo = todoRepository.save(todo);
+        String putBody = """
+                {}
+                """;
+        MockHttpServletRequestBuilder request = put("/todos/" + todo.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(putBody);
+
+        mockMvc.perform(request)
+                .andExpect(status().isUnprocessableEntity());
+    }
 }

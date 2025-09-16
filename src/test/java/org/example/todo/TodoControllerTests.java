@@ -169,4 +169,21 @@ public class TodoControllerTests {
                 .andExpect(jsonPath("$.text").value("Buy bread"))
                 .andExpect(jsonPath("$.done").value(true));
     }
+
+    @Test
+    void should_response_404_when_put_one_todo_with_not_exist_id() throws Exception {
+        String putBody = """
+                {
+                    "id": "999",
+                    "text": "Buy bread",
+                    "done": true
+                }
+                """;
+        MockHttpServletRequestBuilder request = put("/todos/999")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(putBody);
+
+        mockMvc.perform(request)
+                .andExpect(status().isNotFound());
+    }
 }

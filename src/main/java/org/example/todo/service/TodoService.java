@@ -37,4 +37,9 @@ public class TodoService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Todo not found with id: " + id);
         return todo.get();
     }
+
+    public void deleteTodoById(String id) {
+        Todo todo = findTodoById(id);
+        todoRepository.delete(todo);
+    }
 }

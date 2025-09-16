@@ -222,4 +222,13 @@ public class TodoControllerTests {
         mockMvc.perform(request)
                 .andExpect(status().isNoContent());
     }
+
+    @Test
+    void should_response_404_when_delete_non_exist_one_todo() throws Exception {
+        MockHttpServletRequestBuilder request = delete("/todos/999")
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isNotFound());
+    }
 }

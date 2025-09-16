@@ -147,4 +147,26 @@ public class TodoControllerTests {
                 .andExpect(jsonPath("$.text").value("Buy bread"))
                 .andExpect(jsonPath("$.done").value(true));
     }
+
+    @Test
+    void should_ignore_surplus_id_field_when_put_one_todo() throws Exception {
+        Todo todo = new Todo(null, "Buy milk", false);
+        todo = todoRepository.save(todo);
+        String putBody = """
+                {
+                    "id": "123",
+                    "text": "Buy bread",
+                    "done": true
+                }
+                """;
+        MockHttpServletRequestBuilder request = put("/todos/" + todo.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(putBody);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(todo.getId()))
+                .andExpect(jsonPath("$.text").value("Buy bread"))
+                .andExpect(jsonPath("$.done").value(true));
+    }
 }

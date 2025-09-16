@@ -21,4 +21,9 @@ public class TodoService {
     public Todo createTodo(Todo todo) {
         return todoRepository.save(todo);
     }
+
+    public Todo updateTodo(String id, Todo todo) {
+        todo.setId(id);
+        return todoRepository.save(todo);
+    }
 }

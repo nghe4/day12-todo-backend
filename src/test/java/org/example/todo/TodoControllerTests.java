@@ -74,4 +74,20 @@ public class TodoControllerTests {
                 .andExpect(jsonPath("$.text").value("Buy milk"))
                 .andExpect(jsonPath("$.done").value(false));
     }
+
+    @Test
+    void should_response_422_when_post_one_todo_with_empty_text() throws Exception {
+        String postBody = """
+                {
+                    "text": "",
+                    "done": false
+                }
+                """;
+        MockHttpServletRequestBuilder request = post("/todos")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(postBody);
+
+        mockMvc.perform(request)
+                .andExpect(status().isUnprocessableEntity());
+    }
 }

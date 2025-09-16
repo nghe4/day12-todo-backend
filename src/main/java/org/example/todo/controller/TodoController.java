@@ -2,6 +2,7 @@ package org.example.todo.controller;
 
 import org.example.todo.entity.Todo;
 import org.example.todo.service.TodoService;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class TodoController {
 
     @PostMapping
     @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
-    public Todo createTodo(@RequestBody Todo todo) {
+    public Todo createTodo(@Validated @RequestBody Todo todo) {
         return todoService.createTodo(todo);
     }
 }

@@ -1,6 +1,8 @@
 package org.example.todo.service;
 
+import org.example.todo.dto.TodoRequest;
 import org.example.todo.entity.Todo;
+import org.example.todo.mapper.TodoMapper;
 import org.example.todo.repository.TodoRepository;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.http.HttpStatus;
@@ -13,9 +15,11 @@ import java.util.Optional;
 @Service
 public class TodoService {
     private final TodoRepository todoRepository;
+    private final TodoMapper todoMapper;
 
     public TodoService(TodoRepository todoRepository) {
         this.todoRepository = todoRepository;
+        this.todoMapper = TodoMapper.INSTANCE;
     }
 
     @Tool(description = "Get all todo items")
@@ -24,13 +28,14 @@ public class TodoService {
     }
 
     @Tool(description = "Create a new todo item")
-    public Todo createTodo(Todo todo) {
-        return todoRepository.save(todo);
+    public Todo createTodo(TodoRequest todo) {
+        return todoRepository.save(todoMapper.toEntity(todo));
     }
 
     @Tool(description = "Update an existing todo item by ID")
-    public Todo updateTodo(String id, Todo updatedTodo) {
+    public Todo updateTodo(String id, TodoRequest updatedTodoRequest) {
         findTodoById(id);
+        Todo updatedTodo = todoMapper.toEntity(updatedTodoRequest);
         updatedTodo.setId(id);
         return todoRepository.save(updatedTodo);
     }

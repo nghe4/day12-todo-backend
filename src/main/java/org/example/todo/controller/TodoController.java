@@ -2,7 +2,6 @@ package org.example.todo.controller;
 
 import org.example.todo.dto.TodoRequest;
 import org.example.todo.entity.Todo;
-import org.example.todo.mapper.TodoMapper;
 import org.example.todo.service.TodoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -14,11 +13,9 @@ import java.util.List;
 @RequestMapping("/todos")
 public class TodoController {
     private final TodoService todoService;
-    private final TodoMapper todoMapper;
 
     public TodoController(TodoService todoService) {
         this.todoService = todoService;
-        this.todoMapper = TodoMapper.INSTANCE;
     }
 
     @GetMapping
@@ -29,15 +26,13 @@ public class TodoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Todo createTodo(@Validated @RequestBody TodoRequest todoRequest) {
-        Todo todo = todoMapper.toEntity(todoRequest);
-        return todoService.createTodo(todo);
+        return todoService.createTodo(todoRequest);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public Todo updateTodo(@PathVariable String id, @Validated @RequestBody TodoRequest todoRequest) {
-        Todo todo = todoMapper.toEntity(todoRequest);
-        return todoService.updateTodo(id, todo);
+        return todoService.updateTodo(id, todoRequest);
     }
 
     @DeleteMapping("/{id}")

@@ -21,4 +21,10 @@ public class GlobalExceptionHandler {
     public ResponseException exceptionHandler(Exception e) {
         return new ResponseException(e.getMessage());
     }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseException exceptionHandler2(Exception e) {
+        return new ResponseException(e.getMessage());
+    }
 }
